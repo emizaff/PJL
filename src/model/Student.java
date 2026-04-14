@@ -1,22 +1,22 @@
 package model;
 
 public class Student {
-    private int id;
+    private String nim;
     private String name;
-    private String major;
+    private int score;
 
-    public Student(int id, String name, String major) {
-        this.id = id;
+    public Student(String nim, String name, int score) {
+        this.nim = nim;
         this.name = name;
-        this.major = major;
+        this.score = score;
     }
 
-    public int getId() {
-        return id;
+    public String getNim() {
+        return nim;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setNim(String nim) {
+        this.nim = nim;
     }
 
     public String getName() {
@@ -27,20 +27,20 @@ public class Student {
         this.name = name;
     }
 
-    public String getMajor() {
-        return major;
+    public int getScore() {
+        return score;
     }
 
-    public void setMajor(String major) {
-        this.major = major;
+    public void setScore(int score) {
+        this.score = score;
     }
 
     @Override
     public String toString() {
         return "Student{" +
-                "id=" + id +
+                "nim=" + nim +
                 ", name='" + name + '\'' +
-                ", major='" + major + '\'' +
+                ", score='" + score + '\'' +
                 '}';
     }
 

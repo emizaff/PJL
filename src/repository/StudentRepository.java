@@ -1,14 +1,12 @@
 package repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import model.Student;
 
 public class StudentRepository implements Repository<Student> {
-    private List<Student> students;
 
-    public StudentRepository(List<Student> students) {
-        this.students = students;
-    }
+    private List<Student> students = new ArrayList<>();
 
     @Override
     public void add(Student student) {
@@ -21,12 +19,12 @@ public class StudentRepository implements Repository<Student> {
     }
 
     @Override
-    public void delete(int id) {
-        boolean removed = students.removeIf(student -> student.getId() == id);
-        if (removed) {
-            System.out.println("Mahasiswa dengan id " + id + " berhasil dihapus.");
-        } else {
-            System.out.println("Mahasiswa dengan id " + id + " tidak ditemukan.");
-        }
+    public boolean delete(int id) {
+
+        return false;
+    }
+
+    public boolean deleteByNim(String nim) {
+        return students.removeIf(student -> String.valueOf(student.getNim()).equals(nim));
     }
 }
